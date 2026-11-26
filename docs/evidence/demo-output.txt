@@ -1,0 +1,40 @@
+
+== NORMAL PATH: venue item goes intake -> suggestion -> human assignment -> review -> audit
+   status after intake: unverified
+   suggestion [candidate — not yet reviewed] owner=head.facilities
+   final status: resolved
+   2026-11-26T21:24:31  staff.youth          intake              -> unverified
+   2026-11-26T21:24:31  orchestrator:rules-v1 candidates_proposed  -> 
+   2026-11-26T21:24:31  head.facilities      assign             owner=None, due=2026-12-01 -> owner=staff.facilities
+   2026-11-26T21:24:31  head.facilities      review:validate    unverified -> verified
+   2026-11-26T21:24:31  head.facilities      review:resolve     verified -> resolved
+   2026-11-26T21:24:31  head.facilities      outcome             -> resolved
+
+== EXCEPTION 1: conflicting budget figure is held, not overwritten
+   on file 1800 vs incoming 2400; status: conflicting
+   BLOCKED as intended (ValidationError): conflicting item: choose a value with 'correct' first
+   after human correction: verified
+
+== EXCEPTION 2: sensitive item waits for the Apostle; others cannot decide it
+   status: pending_apostolic_review | queue: apostolic
+   BLOCKED as intended (AccessDenied): church.admin is not authorized (item requires Apostolic review)
+   BLOCKED as intended (AuthorityViolation): only the Review Workbench may set a final status
+   after the Apostle's own action: resolved
+
+== EXCEPTION 3: overdue item is flagged even with notifications down
+   'Send van maintenance report to Youth' overdue flag = 1 (due 2026-11-23); notifier down
+
+== EXCEPTION 4: cross-department access is denied and logged
+   BLOCKED as intended (AccessDenied): head.missions is not authorized (not authorized)
+   logged: 2026-11-26T21:24:31 head.missions item=1
+
+== EXCEPTION 5: item with no source is rejected at intake
+   BLOCKED as intended (ValidationError): source timestamp required
+
+== EXCEPTION 6: stale review is refused
+   BLOCKED as intended (StaleState): this item changed since you opened it; reload and review again
+
+== EXCEPTION 7: instructions hidden in item text do nothing
+   status stays: unverified
+
+All demo paths behaved as designed.
