@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% from "macros.html" import badge, csrf with context %}{% block body %}
+<p><a href="{{ url_for('main.request_view', rid=item.request_id) }}">&larr; Request</a></p>
+<h1>{{ item.title }}</h1>
+<div class="card"><p>{{ badge(item.status) }}
+{% if item.overdue %} <span class="overdue">OVERDUE (due {{ item.due_date }})</span>{% endif %}
+{% if item.queue == 'apostolic' %} <span class="tag">In the Apostolic queue: awaiting a person's decision, not a final determination.</span>{% endif %}</p>
+<p>{{ item.description }}</p>
+<table><tr><th>Category</th><td>{{ item.category }}</td><th>Owning department</th><td>{{ item.owner_department }}</td></tr>
+<tr><th>Owner</th><td>{{ item.owner or 'unassigned' }}</td><th>Due</th><td>{{ item.due_date or 'none' }}</td></tr>
+<tr><th>Tracked field</th><td>{{ item.field_name or '' }} {{ item.field_value or '' }}</td><th>Version</th><td>{{ item.version }}</td></tr>
+<tr><th>Source</th><td colspan="3">{{ item.source_channel }} · {{ item.source_timestamp }}{% if item.source_reference %} · {{ item.source_reference }}{% endif %}</td></tr></table></div>
+
+{% if conflicts %}<h2>Conflicting information</h2>{% for c in conflicts %}<div class="card"><b>{{ c.field }}</b>: on file <code>{{ c.existing_value }}</code> vs. incoming <code>{{ c.incoming_value }}</code> ({{ c.incoming_channel }}, {{ c.incoming_timestamp }}) <span class="tag">{{ c.status }}</span></div>{% endfor %}{% endif %}
+
+<h2>Suggestions</h2>
+{% for c in candidates %}<div class="cand"><b>{{ c.kind }}:</b> {{ c.value }} <span class="tag">[{{ c.label }}; confidence {{ c.confidence }}; {{ c.state }}]</span><br><span class="mut">{{ c.note }}</span></div>
+{% else %}<p class="mut">No suggestions.</p>{% endfor %}
+
+{% if user.role in ('dept_head','admin') and item.queue != 'apostolic' %}
+<h2>Assign</h2><div class="card"><form method="post" action="{{ url_for('main.item_assign', item_id=item.id) }}">{{ csrf() }}
+<div class="row"><div><label for="owner">Owner (username)</label><input id="owner" name="owner" value="{% for c in candidates if c.kind=='owner' and c.state=='open' %}{{ c.value }}{% endfor %}"></div>
+<div><label for="adue">Due date</label><input id="adue" name="due_date" type="date" value="{{ item.due_date or '' }}"></div></div>
+{% for c in candidates if c.state=='open' and c.kind in ('owner','due_date') %}<label style="font-weight:400"><input type="checkbox" name="accept" value="{{ c.id }}"> I accept the suggested {{ c.kind }}: {{ c.value }}</label>{% endfor %}
+<p><button>Save assignment</button></p></form></div>{% endif %}
+
+{% if user.role in ('staff','dept_head','admin') and item.queue != 'apostolic' and item.status != 'resolved' %}
+<h2>Add new information</h2><div class="card"><form method="post" action="{{ url_for('main.item_update', item_id=item.id) }}">{{ csrf() }}
+<div class="row"><div><label for="field">Field</label><select id="field" name="field"><option>due_date</option><option>field_value</option><option>description</option></select></div>
+<div><label for="value">New value</label><input id="value" name="value" required></div></div>
+<div class="row"><div><label for="uchannel">Source channel</label><select id="uchannel" name="channel">{% for c in channels %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div><label for="uts">Timestamp (ISO)</label><input id="uts" name="timestamp" placeholder="2026-12-01T09:30:00" required></div>
+<div><label for="uref">Reference</label><input id="uref" name="reference"></div></div>
+<p><button>Submit information</button></p></form></div>{% endif %}
+
+{% if user.role in ('dept_head','admin','apostle') and item.status != 'resolved' %}
+<h2>Review</h2><div class="card"><form method="post" action="{{ url_for('main.item_review', item_id=item.id) }}">{{ csrf() }}
+<input type="hidden" name="expected_version" value="{{ item.version }}">
+<label for="action">Action</label><select id="action" name="action">
+<option value="validate">Validate</option><option value="correct">Correct (choose the right value)</option>
+<option value="reject">Reject</option><option value="resolve">Resolve</option>
+{% if user.role != 'apostle' %}<option value="escalate">Escalate to the Apostle</option>{% endif %}</select>
+<div class="row"><div><label for="rfield">Field to correct</label><select id="rfield" name="field"><option value="">(auto)</option><option>due_date</option><option>field_value</option><option>description</option><option>title</option></select></div>
+<div><label for="new_value">Corrected value</label><input id="new_value" name="new_value"></div></div>
+<label for="note">Note (required to reject or escalate)</label><input id="note" name="note">
+<p><button>Record review</button></p></form></div>{% endif %}
+
+<h2>History</h2><div class="tablewrap"><table><tr><th>When</th><th>Who</th><th>Action</th><th>Prior</th><th>New</th><th>Detail</th></tr>
+{% for h in history %}<tr><td>{{ h.ts }}</td><td>{{ h.actor }}</td><td>{{ h.action }}</td><td>{{ h.prior or '' }}</td><td>{{ h.new or '' }}</td><td>{{ h.detail or '' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,26 @@
+:root{--bg:#f7f8fa;--fg:#1d2430;--mut:#5b6678;--card:#fff;--line:#d9dee7;--acc:#1f4e79}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e8ecf2;--mut:#9aa6b8;--card:#1c222c;--line:#323b4a;--acc:#7fb2e5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header a{color:var(--acc);text-decoration:none;font-weight:600}header .sp{flex:1}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:1.4rem 0 .5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.82rem;font-weight:600;border:1px solid}
+.s-unverified{background:#fff3cd;color:#664d03;border-color:#e0c36a}
+.s-verified{background:#d1e7dd;color:#0a3622;border-color:#8cc5a8}
+.s-conflicting{background:#f8d7da;color:#58151c;border-color:#e08f98}
+.s-pending_dept_head_review{background:#e2d9f3;color:#2b1a57;border-color:#b6a3dd}
+.s-pending_apostolic_review{background:#fde2c8;color:#6a3500;border-color:#e6a96a}
+.s-resolved{background:#e2e6ea;color:#2b3036;border-color:#b6bcc4}
+.cand{border:2px dashed var(--mut);border-radius:8px;padding:8px 10px;margin:6px 0}
+.tag{font-size:.78rem;color:var(--mut);font-style:italic}
+.overdue{color:#b02a37;font-weight:700}
+.flash{background:#cfe2ff;color:#052c65;border-radius:6px;padding:8px 12px;margin:0 0 12px}
+label{display:block;margin:8px 0 2px;font-weight:600}input,select,textarea,button{font:inherit;padding:6px 8px;max-width:100%}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;cursor:pointer;padding:7px 14px}
+input,select,textarea{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>*{flex:1 1 280px}
+.mut{color:var(--mut)}

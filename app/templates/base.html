@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Follow-Up Tracker{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header>
+  <a href="{{ url_for('main.dashboard') }}">Follow-Up Tracker</a>
+  {% if user %}
+    <a href="{{ url_for('main.submit') }}">New item</a>
+    {% if user.role in ('apostle','admin') %}<a href="{{ url_for('main.apostolic_queue') }}">Apostolic queue</a>{% endif %}
+    {% if user.role == 'admin' %}<a href="{{ url_for('main.audit_view') }}">Audit log</a>{% endif %}
+    <span class="sp"></span>
+    <span class="mut">{{ user.display_name }}</span>
+    <form method="post" action="{{ url_for('main.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Log out</button></form>
+  {% endif %}
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+  <p class="mut" style="margin-top:2rem">Course prototype. All data is synthetic. The tracker surfaces and records; people decide.</p>
+</main></body></html>

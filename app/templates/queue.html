@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "macros.html" import badge with context %}{% block body %}
+<h1>Apostolic review queue</h1>
+<p class="mut">Items here await a person's decision. The tracker only lists them; it never decides.</p>
+<div class="tablewrap"><table><tr><th>Item</th><th>Category</th><th>Status</th></tr>
+{% for i in items %}<tr><td><a href="{{ url_for('main.item_view', item_id=i.id) }}">{{ i.title }}</a></td><td>{{ i.category }}</td><td>{{ badge(i.status) }}</td></tr>
+{% else %}<tr><td colspan="3">Nothing pending.</td></tr>{% endfor %}</table></div>{% endblock %}

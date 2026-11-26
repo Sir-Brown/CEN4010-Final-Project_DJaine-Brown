@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "macros.html" import badge with context %}{% block body %}
+<h1>{{ req.title }}</h1><p class="mut">Departments: {{ departments|join(', ') }}</p>
+<div class="tablewrap"><table><tr><th>Item</th><th>Status</th><th>Owning dept</th><th>Owner</th><th>Due</th><th>Source</th></tr>
+{% for i in items %}<tr><td><a href="{{ url_for('main.item_view', item_id=i.id) }}">{{ i.title }}</a></td>
+<td>{{ badge(i.status) }}</td><td>{{ i.owner_department }}</td><td>{{ i.owner or 'unassigned' }}</td>
+<td>{{ i.due_date or 'none' }}{% if i.overdue %} <span class="overdue">OVERDUE</span>{% endif %}</td>
+<td>{{ i.source_channel }} · {{ i.source_timestamp }}</td></tr>{% endfor %}</table></div>{% endblock %}

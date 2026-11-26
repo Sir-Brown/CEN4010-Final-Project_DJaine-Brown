@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Cross-department requests</h1>
+{% if not rows %}<div class="card">No requests visible to you yet.</div>{% else %}
+<div class="tablewrap"><table><tr><th>Request</th><th>Departments</th><th>Open items</th><th>Overdue</th><th>Conflicts</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('main.request_view', rid=r.request.id) }}">{{ r.request.title }}</a></td>
+<td>{{ r.departments|join(', ') }}</td><td>{{ r.open }}</td>
+<td>{% if r.overdue %}<span class="overdue">{{ r.overdue }} overdue</span>{% else %}0{% endif %}</td><td>{{ r.conflicts }}</td></tr>{% endfor %}
+</table></div>{% endif %}{% endblock %}

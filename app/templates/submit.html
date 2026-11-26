@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "macros.html" import csrf with context %}{% block body %}<h1>Register a follow-up item</h1>
+<div class="card"><form method="post">{{ csrf() }}
+<p class="mut">A source channel and timestamp are required. Items without a source are rejected.</p>
+<label for="request_id">Add to existing request</label>
+<select id="request_id" name="request_id"><option value="">(new request)</option>{% for r in requests %}<option value="{{ r.id }}">{{ r.title }}</option>{% endfor %}</select>
+<label for="request_title">New request title</label><input id="request_title" name="request_title">
+<fieldset><legend>Departments (new request)</legend>{% for d in departments %}<label style="font-weight:400"><input type="checkbox" name="departments" value="{{ d }}"> {{ d }}</label>{% endfor %}</fieldset>
+<label for="title">Item title</label><input id="title" name="title" required>
+<label for="description">Description</label><textarea id="description" name="description" rows="3"></textarea>
+<div class="row"><div><label for="category">Category</label><select id="category" name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div><label for="owner_department">Owning department</label><select id="owner_department" name="owner_department"><option value="">(first department)</option>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select></div>
+<div><label for="due_date">Due date</label><input id="due_date" name="due_date" type="date"></div></div>
+<div class="row"><div><label for="field_name">Tracked field (optional, e.g. amount)</label><input id="field_name" name="field_name"></div>
+<div><label for="field_value">Value</label><input id="field_value" name="field_value"></div></div>
+<h2>Source</h2><div class="row"><div><label for="channel">Channel</label><select id="channel" name="channel">{% for c in channels %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div><label for="timestamp">Timestamp (ISO)</label><input id="timestamp" name="timestamp" placeholder="2026-12-01T09:30:00" required></div>
+<div><label for="reference">Reference</label><input id="reference" name="reference"></div></div>
+<p><button>Register item</button></p></form></div>{% endblock %}

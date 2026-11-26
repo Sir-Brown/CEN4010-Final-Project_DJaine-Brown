@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Audit log</h1>
+<div class="tablewrap"><table><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Prior</th><th>New</th><th>Detail</th></tr>
+{% for e in entries %}<tr><td>{{ e.ts }}</td><td>{{ e.actor }}</td><td>{{ e.action }}</td><td>{{ e.item_id or '' }}</td><td>{{ e.prior or '' }}</td><td>{{ e.new or '' }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table></div>{% endblock %}
