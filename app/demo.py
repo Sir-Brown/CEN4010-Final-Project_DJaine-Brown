@@ -39,7 +39,7 @@ def main():
     print("   status after intake:", show(a))
     for c in store.candidates_of(conn, a):
         print(f"   suggestion [{c['label']}] {c['kind']}={c['value']}")
-    tasks.assign_task(conn, U("head.facilities"), a, owner="staff.facilities",
+    tasks.assign_task(conn, U("head.facilities"), a, owner="head.facilities",
                       accept_candidate_ids=[c["id"] for c in store.candidates_of(conn, a)
                                             if c["kind"] == "owner"])
     review.submit_review(conn, U("head.facilities"), a, "validate", ver(a))

@@ -3,12 +3,12 @@
    status after intake: unverified
    suggestion [candidate — not yet reviewed] owner=head.facilities
    final status: resolved
-   2026-11-26T21:24:31  staff.youth          intake              -> unverified
-   2026-11-26T21:24:31  orchestrator:rules-v1 candidates_proposed  -> 
-   2026-11-26T21:24:31  head.facilities      assign             owner=None, due=2026-12-01 -> owner=staff.facilities
-   2026-11-26T21:24:31  head.facilities      review:validate    unverified -> verified
-   2026-11-26T21:24:31  head.facilities      review:resolve     verified -> resolved
-   2026-11-26T21:24:31  head.facilities      outcome             -> resolved
+   2026-11-26T22:17:31  staff.youth          intake              -> unverified
+   2026-11-26T22:17:31  orchestrator:rules-v1 candidates_proposed  -> 
+   2026-11-26T22:17:31  head.facilities      assign             owner=None, due=2026-12-01 -> owner=head.facilities
+   2026-11-26T22:17:31  head.facilities      review:validate    unverified -> verified
+   2026-11-26T22:17:31  head.facilities      review:resolve     verified -> resolved
+   2026-11-26T22:17:31  head.facilities      outcome             -> resolved
 
 == EXCEPTION 1: conflicting budget figure is held, not overwritten
    on file 1800 vs incoming 2400; status: conflicting
@@ -26,7 +26,7 @@
 
 == EXCEPTION 4: cross-department access is denied and logged
    BLOCKED as intended (AccessDenied): head.missions is not authorized (not authorized)
-   logged: 2026-11-26T21:24:31 head.missions item=1
+   logged: 2026-11-26T22:17:31 head.missions item=1
 
 == EXCEPTION 5: item with no source is rejected at intake
    BLOCKED as intended (ValidationError): source timestamp required
