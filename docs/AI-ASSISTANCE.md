@@ -16,4 +16,4 @@ decisions, the code in this repository, and the claims in the report.
 - Test run with the authority check and the access check deliberately removed: tests failed as they should.
 
 ## Known limitations of the AI-assisted work
-The suggestion layer is rules-based, not a language model. Nothing here has been reviewed by a real church administrator.
+The suggestion layer is rules-based, not a language model. The prototype has had one short stakeholder review, with an associate pastor on 2026-12-04, and has not been reviewed by a Church Administrator.

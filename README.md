@@ -46,6 +46,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 ```
+If you later see `No module named flask`, the dependencies are not installed in the Python you are running. Activate the virtual environment and run the `pip install` line again.
 
 ## Configuration
 Optional environment variables (see `.env.example`; never commit a real `.env`):
@@ -79,7 +80,8 @@ Only synthetic data is included. If you adapt this for a real church, use author
 - **NFR-2 (encryption in transit and at rest) and NFR-10 (availability) are not implemented.** Serve behind HTTPS and add monitoring before any real use.
 - Login is a seeded-user stand-in, not single sign-on. The Flask development server is not for production.
 - SQLite, one process, small data sets. The 3-second response check was run on the seeded data only.
-- Notification delivery is a stub. Not reviewed or validated by a real church administrator yet.
+- Notification delivery is a stub.
+- Stakeholder review so far is one short walkthrough with an associate pastor (2026-12-04): the concept was received well, and they asked for an interface that is easier for people with limited technical experience and for more time to evaluate it. It has not been validated with a Church Administrator.
 
 ## License
 MIT. See [LICENSE](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
