@@ -27,5 +27,5 @@ Run `python -m pytest -v` to reproduce. Saved output: `docs/evidence/test-result
 Also tested: stale concurrent review (`test_stale_review_is_rejected_not_overwritten`), orchestrator
 low-confidence marking, assignment rules (`test_assignment_requires_human_and_valid_owner`).
 
-I also deliberately broke the authority check and the access check once to confirm the tests fail
+Also the authority and access checks were deliberately broken once to confirm the tests fail
 when the rules are removed (the corresponding tests failed; code was then restored).
